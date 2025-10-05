@@ -1,0 +1,8 @@
+
+path: /kaggle/input/main-data/final_dataset/ 
+train: Train/images
+val: Val/images  
+
+nc: 2
+names: ['car', 'pedestrian'] 
+

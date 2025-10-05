@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLO Segmentation - Video Processor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> YOLO Segmentation Video Processor</h1>
+            <p>Upload a video to detect and segment cars and pedestrians with ByteTrack</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-box" id="uploadBox">
+                    <input type="file" id="videoInput" accept="video/mp4,video/avi,video/mov,video/mkv" hidden>
+                    <div class="upload-content">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Drop video here or click to upload</h3>
+                        <p>Supported formats: MP4, AVI, MOV, MKV (Max 500MB)</p>
+                    </div>
+                </div>
+                <button id="uploadBtn" class="btn btn-primary" disabled>Upload & Process</button>
+            </div>
+
+            <!-- Processing Section -->
+            <div class="processing-section hidden" id="processingSection">
+                <div class="status-card">
+                    <h3 id="statusText">Uploading...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">0%</p>
+                </div>
+            </div>
+
+            <!-- Download Section -->
+            <div class="download-section hidden" id="downloadSection">
+                <div class="success-card">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <h3>Processing Complete!</h3>
+                    <p>Your video has been processed successfully.</p>
+                    
+                    <!-- Tracking Summary -->
+                    <div class="summary-box" id="summaryBox">
+                        <h4> Tracking Summary</h4>
+                        <div class="summary-stats" id="summaryStats">
+                            <p>Loading summary...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="downloadBtn" class="btn btn-success"> Download Video</button>
+                        <button id="downloadJsonBtn" class="btn btn-info"> Download Results JSON</button>
+                        <button id="newVideoBtn" class="btn btn-secondary">Process Another Video</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div class="error-section hidden" id="errorSection">
+                <div class="error-card">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#f44336" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <h3>Error</h3>
+                    <p id="errorText">Something went wrong. Please try again.</p>
+                    <button id="retryBtn" class="btn btn-secondary">Try Again</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by YOLO Segmentation Model with ByteTrack</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
