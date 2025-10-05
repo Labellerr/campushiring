@@ -1,0 +1,5 @@
+flask==3.0.0
+ultralytics>=8.0.200
+opencv-python>=4.8.0
+werkzeug==3.0.1
+numpy>=2.0.0
